@@ -14,6 +14,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.media3.common.*;
 import androidx.media3.session.*;
+import androidx.media3.session.MediaController;
 import androidx.media3.ui.PlayerControlView;
 import com.bumptech.glide.Glide;
 import com.google.android.material.tabs.TabLayout;
