@@ -1,0 +1,8 @@
+<resources>
+  <style name="Amoled" parent="Theme.Material3.Dark.NoActionBar">
+    <item name="colorPrimary">#8B5CF6</item>
+    <item name="colorSecondary">#3B82F6</item>
+    <item name="colorOnPrimary">#FFFFFF</item>
+    <item name="android:windowBackground">@android:color/black</item>
+  </style>
+</resources>

@@ -1,0 +1,22 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="♫ MUSIC PLAYER PRO" android:textColor="#8B5CF6" android:textSize="22sp" android:textStyle="bold"/>
+    <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="ابحث عن أغنية أو فنان" android:inputType="text" android:padding="14dp"/>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content" app:tabMode="scrollable"/>
+    <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <Button android:id="@+id/mini" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المشغل"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/playerPage" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#000000" android:clickable="true" android:focusable="true" android:visibility="gone" android:padding="16dp" android:gravity="center_horizontal">
+    <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter"/>
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="20sp" android:maxLines="2"/>
+    <TextView android:id="@+id/artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#60A5FA"/>
+    <androidx.media3.ui.PlayerControlView android:id="@+id/controls" android:layout_width="match_parent" android:layout_height="150dp" app:show_timeout="0" app:show_shuffle_button="true" app:repeat_toggle_modes="one|all"/>
+    <SeekBar android:id="@+id/volume" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="الصوت" android:padding="14dp"/>
+    <Button android:id="@+id/fav" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center">
+      <Button android:id="@+id/queue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="القائمة"/>
+      <Button android:id="@+id/eq" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="المعادل"/>
+      <Button android:id="@+id/sleep" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="المؤقت"/>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>
