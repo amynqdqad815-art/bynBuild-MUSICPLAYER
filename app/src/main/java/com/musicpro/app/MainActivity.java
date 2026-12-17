@@ -70,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
   };
 
   @Override protected void onCreate(Bundle b) {
+    setTheme(R.style.Amoled);
     super.onCreate(b);
     setContentView(R.layout.main);
     setVolumeControlStream(AudioManager.STREAM_MUSIC);
@@ -249,7 +250,7 @@ public class MainActivity extends AppCompatActivity {
     ((TextView) findViewById(R.id.now)).setText(time(pos));
     ((TextView) findViewById(R.id.total)).setText(time(d));
   }
-  private void tint(int id, boolean on) { ((ImageButton) findViewById(id)).setColorFilter(on ? 0xFFA78BFA : 0xFFFFFFFF); }
+  private void tint(int id, boolean on) { ((ImageButton) findViewById(id)).setColorFilter(on ? 0xFFF5D77A : 0xFF9E9A92); }
   private void nowPlaying() {
     Song s = current();
     findViewById(R.id.mini).setVisibility(s == null ? View.GONE : View.VISIBLE);
@@ -269,11 +270,11 @@ public class MainActivity extends AppCompatActivity {
     artFor = s.id;
     Glide.with(this).load(art(s.albumId)).error(R.drawable.icon).into((ImageView) findViewById(R.id.miniArt));
     Glide.with(this).load(art(s.albumId)).error(R.drawable.icon).into((ImageView) findViewById(R.id.art));
-    background(0xFF2A1458);
+    background(0xFF2B2208);
     final String wanted = s.id;
     Glide.with(this).asBitmap().load(art(s.albumId)).into(new CustomTarget<Bitmap>(200, 200) {
       @Override public void onResourceReady(Bitmap bm, Transition<? super Bitmap> t) {
-        if (wanted.equals(artFor)) background(Palette.from(bm).generate().getDarkVibrantColor(0xFF2A1458));
+        if (wanted.equals(artFor)) background(Palette.from(bm).generate().getDarkVibrantColor(0xFF2B2208));
       }
       @Override public void onLoadCleared(Drawable d) {}
     });
