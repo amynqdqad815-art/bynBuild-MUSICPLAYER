@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@+id/n_home" android:icon="@drawable/home" android:title="@string/home"/>
+  <item android:id="@+id/n_songs" android:icon="@drawable/icon" android:title="@string/songs"/>
+  <item android:id="@+id/n_lib" android:icon="@drawable/lib" android:title="@string/library"/>
+  <item android:id="@+id/n_fav" android:icon="@drawable/heart" android:title="@string/favorites"/>
+  <item android:id="@+id/n_set" android:icon="@drawable/gear" android:title="@string/settings"/>
+</menu>
