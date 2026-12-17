@@ -270,17 +270,7 @@ public class MainActivity extends AppCompatActivity {
     artFor = s.id;
     Glide.with(this).load(art(s.albumId)).error(R.drawable.icon).into((ImageView) findViewById(R.id.miniArt));
     Glide.with(this).load(art(s.albumId)).error(R.drawable.icon).into((ImageView) findViewById(R.id.art));
-    background(0xFF2B2208);
-    final String wanted = s.id;
-    Glide.with(this).asBitmap().load(art(s.albumId)).into(new CustomTarget<Bitmap>(200, 200) {
-      @Override public void onResourceReady(Bitmap bm, Transition<? super Bitmap> t) {
-        if (wanted.equals(artFor)) background(Palette.from(bm).generate().getDarkVibrantColor(0xFF2B2208));
-      }
-      @Override public void onLoadCleared(Drawable d) {}
-    });
-  }
-  private void background(int color) {
-    findViewById(R.id.playerPage).setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{color, 0xFF000000}));
+    DynamicColors.apply(this, art(s.albumId));
   }
   private List<String> ids(String key) {
     return new ArrayList<>(Arrays.asList(prefs.getString(key, "").split(",")));
@@ -431,7 +421,7 @@ public class MainActivity extends AppCompatActivity {
     dialog(getString(R.string.queue), names, i -> { player.seekTo(i, 0); player.play(); });
   }
   private void sleepDialog() {
-    int[] m = {0, 10, 20, 30, 60};
+    int[] m = {0, 15, 30, 45, 60};
     String[] names = new String[m.length];
     names[0] = getString(R.string.off);
     for (int i = 1; i < m.length; i++) names[i] = m[i] + " " + getString(R.string.min);
